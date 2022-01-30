@@ -1,10 +1,10 @@
 ## FAQs
 
-- [Why not pick random coordinates again when generating overlapping mines?](#why-not-pick-random-coordinates-again-when-generating-overlapping-mines)
+- [Why not pick random coordinates again when mines overlap?](#why-not-pick-random-coordinates-again-when-mines-overlap)
 
 ---
 
-### Why not pick random coordinates again when generating overlapping mines?
+### Why not pick random coordinates again when mines overlap?
 
 Source code: https://github.com/zigurous/unity-minesweeper-tutorial/blob/main/Assets/Scripts/Game.cs#L57-L81
 

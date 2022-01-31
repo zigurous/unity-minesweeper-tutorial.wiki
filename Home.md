@@ -1,3 +1,9 @@
+## Links
+
+- [Tutorial Video](https://youtu.be/HBrF8LJ0Hfg)
+- [Source Code](https://github.com/zigurous/unity-minesweeper-tutorial)
+- [Discord](https://discord.gg/DdYyWVb)
+
 ## FAQs
 
 - [Why not pick random coordinates again when mines overlap?](#why-not-pick-random-coordinates-again-when-mines-overlap)

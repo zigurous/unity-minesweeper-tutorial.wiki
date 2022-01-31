@@ -8,7 +8,7 @@
 
 Source code: https://github.com/zigurous/unity-minesweeper-tutorial/blob/main/Assets/Scripts/Game.cs#L57-L81
 
-In order to avoid generating a mine on top of an existing one, we write some additional code in the `GenerateMines` function to increment the random coordinates to the next available cell. Why not just re-pick random coordinates again? For example:
+In order to avoid generating a mine on top of an existing one, we write some additional code in the `GenerateMines` function to increment the random coordinates to the next available cell. Why not just re-pick random coordinates again, like this?
 
 ```csharp
 private void GenerateMines()

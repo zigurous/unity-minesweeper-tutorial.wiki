@@ -7,6 +7,7 @@
 ## FAQs
 
 - [Why not pick random coordinates again when mines overlap?](#why-not-pick-random-coordinates-again-when-mines-overlap)
+- [How can I animate the flood reveal of tiles over time?](#how-can-i-animate-the-flood-reveal-of-tiles-over-time)
 
 ---
 
@@ -66,3 +67,85 @@ private void GenerateMines()
 ```
 
 Keep in mind, this is just one algorithm for generating mines. There are other approaches we could take entirely.
+
+---
+
+### How can I animate the flood reveal of tiles over time?
+
+Source code: https://github.com/zigurous/unity-minesweeper-tutorial/blob/flood-animation/Assets/Scripts/Game.cs
+
+We can accomplish this using a [coroutine](https://docs.unity3d.com/Manual/Coroutines.html). First, we need to import `using System.Collections;` at the top of our `Game.cs` script in order to create a coroutine function.
+
+Next, we will update the `Flood` function to be a coroutine by changing the return type to `IEnumerator`.
+
+```csharp
+private IEnumerator Flood(Cell cell)
+{
+    //...
+}
+```
+
+Instead of calling `return` for our exit conditions, we instead `yield break`.
+
+```csharp
+private IEnumerator Flood(Cell cell)
+{
+    if (cell.revealed) yield break;
+    if (cell.type == Cell.Type.Mine || cell.type == Cell.Type.Invalid) yield break;
+
+    //...
+}
+```
+
+After revealing the cell, we draw the board and yield until the next frame before we continue flooding.
+
+```csharp
+private IEnumerator Flood(Cell cell)
+{
+    // Recursive exit conditions
+    if (cell.revealed) yield break;
+    if (cell.type == Cell.Type.Mine || cell.type == Cell.Type.Invalid) yield break;
+
+    // Reveal the cell
+    cell.revealed = true;
+    cells[cell.position.x, cell.position.y] = cell;
+
+    board.Draw(cells);
+    yield return new WaitForEndOfFrame();
+
+    //...
+}
+```
+
+Anytime we call the `Flood` function, we must wrap it in `StartCoroutine`.
+
+```csharp
+private IEnumerator Flood(Cell cell)
+{
+    // Recursive exit conditions
+    if (cell.revealed) yield break;
+    if (cell.type == Cell.Type.Mine || cell.type == Cell.Type.Invalid) yield break;
+
+    // Reveal the cell
+    cell.revealed = true;
+    cells[cell.position.x, cell.position.y] = cell;
+
+    board.Draw(cells);
+    yield return new WaitForEndOfFrame();
+
+    // Keep flooding if the cell is empty, otherwise stop at numbers
+    if (cell.type == Cell.Type.Empty)
+    {
+        StartCoroutine(Flood(GetCell(cell.position.x - 1, cell.position.y)));
+        StartCoroutine(Flood(GetCell(cell.position.x + 1, cell.position.y)));
+        StartCoroutine(Flood(GetCell(cell.position.x, cell.position.y - 1)));
+        StartCoroutine(Flood(GetCell(cell.position.x, cell.position.y + 1)));
+    }
+}
+```
+
+We have to do the same thing in the `Reveal` function when we initially call the `Flood` function.
+
+```csharp
+StartCoroutine(Flood(cell));
+```

@@ -115,6 +115,7 @@ private IEnumerator Flood(Cell cell)
     cell.revealed = true;
     cells[cell.position.x, cell.position.y] = cell;
 
+    // Wait before continuing the flood
     board.Draw(cells);
     yield return new WaitForEndOfFrame();
 
@@ -135,6 +136,7 @@ private IEnumerator Flood(Cell cell)
     cell.revealed = true;
     cells[cell.position.x, cell.position.y] = cell;
 
+    // Wait before continuing the flood
     board.Draw(cells);
     yield return new WaitForEndOfFrame();
 

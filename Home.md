@@ -25,13 +25,13 @@ private void GenerateMines()
         int x = Random.Range(0, width);
         int y = Random.Range(0, height);
 
-        while (cells[x, y].type == Cell.Type.Mine)
+        while (state[x, y].type == Cell.Type.Mine)
         {
             x = Random.Range(0, width);
             y = Random.Range(0, height);
         }
 
-        cells[x, y].type = Cell.Type.Mine;
+        state[x, y].type = Cell.Type.Mine;
     }
 }
 ```
@@ -46,7 +46,7 @@ private void GenerateMines()
         int x = Random.Range(0, width);
         int y = Random.Range(0, height);
 
-        while (cells[x, y].type == Cell.Type.Mine)
+        while (state[x, y].type == Cell.Type.Mine)
         {
             x++;
 
@@ -61,7 +61,7 @@ private void GenerateMines()
             }
         }
 
-        cells[x, y].type = Cell.Type.Mine;
+        state[x, y].type = Cell.Type.Mine;
     }
 }
 ```
@@ -113,10 +113,10 @@ private IEnumerator Flood(Cell cell)
 
     // Reveal the cell
     cell.revealed = true;
-    cells[cell.position.x, cell.position.y] = cell;
+    state[cell.position.x, cell.position.y] = cell;
 
     // Wait before continuing the flood
-    board.Draw(cells);
+    board.Draw(state);
     yield return new WaitForEndOfFrame();
 
     //...
@@ -134,10 +134,10 @@ private IEnumerator Flood(Cell cell)
 
     // Reveal the cell
     cell.revealed = true;
-    cells[cell.position.x, cell.position.y] = cell;
+    state[cell.position.x, cell.position.y] = cell;
 
     // Wait before continuing the flood
-    board.Draw(cells);
+    board.Draw(state);
     yield return new WaitForEndOfFrame();
 
     // Keep flooding if the cell is empty, otherwise stop at numbers

@@ -90,7 +90,7 @@ private IEnumerator Flood(Cell cell)
 }
 ```
 
-Instead of calling `return` for our exit conditions, we instead `yield break`.
+Instead of calling `return` for our exit conditions we `yield break`.
 
 ```csharp
 private IEnumerator Flood(Cell cell)

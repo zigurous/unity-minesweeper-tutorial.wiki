@@ -74,9 +74,7 @@ Keep in mind, this is just one algorithm for generating mines. There are other a
 
 Source code: https://github.com/zigurous/unity-minesweeper-tutorial/blob/flood-animation/Assets/Scripts/Game.cs
 
-We can accomplish this using a [coroutine](https://docs.unity3d.com/Manual/Coroutines.html). We'll be working entirely out of the `Game.cs` script to make this happen.
-
-First, we need to add a new import at the top of our script before we can create a coroutine function.
+We can accomplish this using a [coroutine](https://docs.unity3d.com/Manual/Coroutines.html). We'll be working entirely out of the `Game.cs` script to make this happen. First, we need to add a new import at the top of our script before we can create a coroutine function.
 
 ```csharp
 using System.Collections;

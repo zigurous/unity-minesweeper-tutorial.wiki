@@ -6,15 +6,15 @@
 
 ## FAQs
 
-- [Is the source project free to use anywhere?](#is-the-source-project-free-to-use-anywhere)
+- [Is the source project free to use?](#is-the-source-project-free-to-use)
 - [Why not pick random coordinates again when mines overlap?](#why-not-pick-random-coordinates-again-when-mines-overlap)
 - [How can I animate the flood reveal of tiles over time?](#how-can-i-animate-the-flood-reveal-of-tiles-over-time)
 
 ---
 
-### Is the source project free to use anywhere?
+### Is the source project free to use?
 
-Yes, you are free to use the source project of any of my tutorials for any purpose. However, keep in mind there still may be copyright and/or trademark laws that apply to the original material since most of the games I create for my tutorials are not original works by me. I make my tutorials for educational purposes only, but you are responsible for how you use the materials.
+Yes, you are free to use the project for any purpose. However, keep in mind that copyright and/or trademark laws can still apply to the original material since many of the games in my tutorials were not originally authored by me. I open source my own code for the community to learn from, but the project is intended for educational purposes only.
 
 ---
 

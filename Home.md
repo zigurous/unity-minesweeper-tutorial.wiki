@@ -79,8 +79,6 @@ Keep in mind, this is just one algorithm for generating mines. There are other a
 
 ### How can I animate the flood reveal of tiles over time?
 
-Source code: https://github.com/zigurous/unity-minesweeper-tutorial/blob/flood-animation/Assets/Scripts/Game.cs
-
 We can accomplish this using a [coroutine](https://docs.unity3d.com/Manual/Coroutines.html). We'll be working entirely out of the `Game.cs` script to make this happen. First, we need to add a new import at the top of our script before we can create a coroutine function.
 
 ```csharp
@@ -124,7 +122,7 @@ private IEnumerator Flood(Cell cell)
 
     // Wait before continuing the flood
     board.Draw(state);
-    yield return new WaitForEndOfFrame();
+    yield return null;
 
     //...
 }
@@ -145,7 +143,7 @@ private IEnumerator Flood(Cell cell)
 
     // Wait before continuing the flood
     board.Draw(state);
-    yield return new WaitForEndOfFrame();
+    yield return null;
 
     // Keep flooding if the cell is empty, otherwise stop at numbers
     if (cell.type == Cell.Type.Empty)

@@ -9,6 +9,7 @@
 - [Is the source project free to use?](#is-the-source-project-free-to-use)
 - [Why not pick random coordinates again when mines overlap?](#why-not-pick-random-coordinates-again-when-mines-overlap)
 - [How can I animate the flood reveal of tiles over time?](#how-can-i-animate-the-flood-reveal-of-tiles-over-time)
+- [How can I guarantee the first cell is always empty?](#how-can-i-guarantee-the-first-cell-is-always-empty)
 
 ---
 
@@ -161,3 +162,20 @@ We have to do the same thing in the `Reveal` function when we initially call the
 ```csharp
 StartCoroutine(Flood(cell));
 ```
+
+---
+
+### How can I guarantee the first cell is always empty?
+
+There are a couple steps needed to accomplish this.
+
+1. Wait to generate the cell grid until the player reveals their first cell.
+2. Avoid placing mines in the initial cell or any of the immediate adjacent cells.
+
+The source code here on GitHub has been updated to implement this feature, but there are also a lot of other changes compared to the tutorial video that make it hard to describe the changes.
+
+Here are the relevant functions worth looking at to gather insight into how this implemented:
+
+- [NewGame](https://github.com/zigurous/unity-minesweeper-tutorial/blob/6f2887c4c4d613eec18edd68c9d3d397c9ccc621/Assets/Scripts/Game.cs#L32-L43) - Notice how we don't generate the mines in this function anymore
+- [Reveal](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L67-L80) - The grid is generated when revealing the first cell if it hasn't been generated yet
+- [GenerateMines](https://github.com/zigurous/unity-minesweeper-tutorial/blob/6f2887c4c4d613eec18edd68c9d3d397c9ccc621/Assets/Scripts/CellGrid.cs#L29-L60) - An extra condition has been added to avoid generating mines adjacent to the starting cell

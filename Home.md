@@ -167,7 +167,7 @@ StartCoroutine(Flood(cell));
 
 ### How can I guarantee the first cell is always empty?
 
-There are a couple steps needed to accomplish this.
+There are a couple steps needed to accomplish this:
 
 1. Wait to generate the cell grid until the player reveals their first cell.
 2. Avoid placing mines in the starting cell or any of the adjacent cells.

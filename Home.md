@@ -193,3 +193,4 @@ This is rather complicated feature but I have updated the source code here on Gi
 - [Chord](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L144-L173)
 - [Unchord](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L175-L190)
 - [Unchord(cell)](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L192-L220)
+- [CountAdjacentFlags](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/CellGrid.cs#L107-L129)

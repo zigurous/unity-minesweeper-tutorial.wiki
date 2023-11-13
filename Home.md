@@ -10,6 +10,7 @@
 - [Why not pick random coordinates again when mines overlap?](#why-not-pick-random-coordinates-again-when-mines-overlap)
 - [How can I animate the flood reveal of tiles over time?](#how-can-i-animate-the-flood-reveal-of-tiles-over-time)
 - [How can I guarantee the first cell is always empty?](#how-can-i-guarantee-the-first-cell-is-always-empty)
+- [How do I implement the middle click "chording" feature?](#how-can-i-implement-the-middle-click-chording-feature)
 
 ---
 
@@ -180,3 +181,15 @@ Here are the relevant functions worth looking at to gather insight into how this
 - [Reveal](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L67-L80) - The grid is generated when revealing the first cell if it hasn't been generated yet
 - [GenerateMines](https://github.com/zigurous/unity-minesweeper-tutorial/blob/6f2887c4c4d613eec18edd68c9d3d397c9ccc621/Assets/Scripts/CellGrid.cs#L29-L60) - An extra condition has been added to avoid generating mines adjacent to the starting cell
 - [IsAdjacent](https://github.com/zigurous/unity-minesweeper-tutorial/blob/6f2887c4c4d613eec18edd68c9d3d397c9ccc621/Assets/Scripts/CellGrid.cs#L151-L155) - This is a new utility function that checks if two cells are adjacent to one another
+
+---
+
+### How do I implement the middle click "chording" feature?
+
+Chording is a feature in Minesweeper that lets the player uncover all adjacent tiles to an uncovered tile if it has the correct number of flags.
+
+This is rather complicated feature but I have updated the source code here on GitHub to implement this feature. Check out the full [source code](https://github.com/zigurous/unity-minesweeper-tutorial/tree/main) to gather insight into how this is implemented. Here are some of the main functions used in the implementation:
+
+- [Chord](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L144-L173)
+- [Unchord](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L175-L190)
+- [Unchord(cell)](https://github.com/zigurous/unity-minesweeper-tutorial/blob/23950a31ea0861cf7b0adfb3797d9fc989698007/Assets/Scripts/Game.cs#L192-L220)

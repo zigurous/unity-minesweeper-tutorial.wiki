@@ -8,9 +8,9 @@
 
 - [Is the source project free to use?](#is-the-source-project-free-to-use)
 - [Why not pick random coordinates again when mines overlap?](#why-not-pick-random-coordinates-again-when-mines-overlap)
-- [How can I animate the flood reveal of tiles over time?](#how-can-i-animate-the-flood-reveal-of-tiles-over-time)
-- [How can I guarantee the first cell is always empty?](#how-can-i-guarantee-the-first-cell-is-always-empty)
-- [How do I implement the middle click "chording" feature?](#how-can-i-implement-the-middle-click-chording-feature)
+- [How do I animate the flood reveal of tiles over time?](#how-do-i-animate-the-flood-reveal-of-tiles-over-time)
+- [How do I guarantee the first cell is always empty?](#how-do-i-guarantee-the-first-cell-is-always-empty)
+- [How do I implement the middle click "chording" feature?](#how-do-i-implement-the-middle-click-chording-feature)
 
 ---
 
@@ -79,7 +79,7 @@ Keep in mind, this is just one algorithm for generating mines. There are other a
 
 ---
 
-### How can I animate the flood reveal of tiles over time?
+### How do I animate the flood reveal of tiles over time?
 
 We can accomplish this using a [coroutine](https://docs.unity3d.com/Manual/Coroutines.html). We'll be working entirely out of the `Game.cs` script to make this happen. First, we need to add a new import at the top of our script before we can create a coroutine function.
 
@@ -166,7 +166,7 @@ StartCoroutine(Flood(cell));
 
 ---
 
-### How can I guarantee the first cell is always empty?
+### How do I guarantee the first cell is always empty?
 
 There are a couple steps needed to accomplish this:
 

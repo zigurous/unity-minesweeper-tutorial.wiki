@@ -170,7 +170,7 @@ StartCoroutine(Flood(cell));
 There are a couple steps needed to accomplish this.
 
 1. Wait to generate the cell grid until the player reveals their first cell.
-2. Avoid placing mines in the initial cell or any of the immediate adjacent cells.
+2. Avoid placing mines in the starting cell or any of the adjacent cells.
 
 The source code here on GitHub has been updated to implement this feature, but there are also a lot of other changes compared to the tutorial video that make it hard to describe the changes.
 
